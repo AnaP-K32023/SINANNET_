@@ -16,9 +16,6 @@ if not os.path.exists(CAMINHO_EXCEL):
     input("Pressione Enter para sair...")
     exit()
 
-
-
-
 # Carrega o Excel
 df = pd.read_excel(CAMINHO_EXCEL, engine='openpyxl')
 
@@ -73,15 +70,7 @@ df['DDD'] = df['Telefone 1'].str[:2] #EXTRAI O DDD
 df['Telefone 1'] = df['Telefone 1'].str[2:] #DEIXA SOMENTE DOS NUMEROS SEM O DDD
 idade_trat = "Idade"  # Substitua pelo nome real da sua coluna  OK, deu certo em 11-12-2023
 df[idade_trat] = df[idade_trat].apply(lambda x: str(x).split()[0] if pd.notnull(x) else x)
-# Salvar a planilha modificada    ---OK< deu certo em 06/12/2023 somente ID de Unidade de notificacao
-#aarh_tratada.to_excel("TB_01 a 8_12_23_tratado.xls", index=False, engine='openpyxl')  # Substitua pelo caminho desejado para salvar o arquivo
-#print(aarh_tratada)
-# Filtrar Acidente de Trabalho
-#acidente_trabalho = df[df['Tipo de notificação'] == "Acidente de Trabalho"].copy()
 
-# Filtrar Acidente Material Biológico
-#acidente_biologico = df[df['Tipo de notificação'] == "Acidente Material Biológico"].copy()
-# Filtro combinado: remove "robô ok" e seleciona tipo de notificação
 def filtro_sem_robo(df):
     return ~df['inserido no SINAN'].astype(str).str.strip().str.lower().str.contains('robô ok')
 
