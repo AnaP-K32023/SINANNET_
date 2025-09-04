@@ -46,7 +46,7 @@ Investigação acordada para que o robô insira no SINAN NET:
 
 ======================================
 3-Transtorno mental - Ficha de investigação-
-====================================================================
+===========================================
 Campo 31- Ocupação = não informado
 Campo 32- Situação no mercado de trabalho = 99
 campo 57- FOI EMITIDA A COMUNICACAO DE ACIDENTE NO TRABALHO = 9 ignorado
